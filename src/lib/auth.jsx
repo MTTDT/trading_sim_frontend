@@ -8,7 +8,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = React.useState(null)
   const [loading, setLoading] = React.useState(true)
 
-  // On page load, ask the backend whether the session cookie is still valid.
   React.useEffect(() => {
     api
       .get("/auth/me")
@@ -17,7 +16,6 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  // login/register throw on failure so the forms can show the error.
   const login = React.useCallback(async (values) => {
     const res = await api.post("/auth/login", values)
     setUser(res.data)
