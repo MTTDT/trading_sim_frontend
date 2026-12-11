@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import useSWR from "swr"
+import useSWR, { mutate as globalMutate } from "swr"
 import { api } from "@/lib/api"
 
 export function useCollections(strategyId) {
@@ -24,15 +24,40 @@ export function useCollection(strategyId, collectionId) {
 }
 
 export function useCreateCollection(strategyId) {
-  const { mutate } = useSWR(
-    strategyId ? `/strategies/${strategyId}/collections` : null
-  )
   return React.useCallback(
     async (values) => {
       const res = await api.post(`/strategies/${strategyId}/collections`, values)
-      await mutate()
+      
+      await globalMutate(
+        (key) => typeof key === "string" && key.includes("/collections")
+      )
       return res.data
     },
-    [strategyId, mutate]
+    [strategyId]
   )
+}
+export function useUpdateCollection(strategyId, collectionId) {
+  return React.useCallback(
+    async (payload) => {
+      const res = await api.put(
+        `/strategies/${strategyId}/collections/${collectionId}`,
+        payload
+      )
+      await globalMutate(
+        (key) => typeof key === "string" && key.includes("/collections")
+      )
+      return res.data
+    },
+    [strategyId, collectionId]
+  )
+}
+export function useDeleteCollection() {
+  return React.useCallback(async (strategyId, collectionId) => {
+    await api.delete(`/strategies/${strategyId}/collections/${collectionId}`)
+    
+    // Globally refresh collections
+    await globalMutate(
+      (key) => typeof key === "string" && key.includes("/collections")
+    )
+  }, [])
 }

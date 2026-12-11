@@ -4,7 +4,14 @@ import * as React from "react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { StrategyCard } from "./strategy-card"
 
-export function StrategyGrid({ strategies, isLoading, error, onOpenStrategy }) {
+export function StrategyGrid({ 
+  strategies, 
+  isLoading, 
+  error, 
+  onOpenStrategy, 
+  onDeleteStrategy, 
+  deletingId 
+}) {
   if (isLoading) {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -36,10 +43,16 @@ export function StrategyGrid({ strategies, isLoading, error, onOpenStrategy }) {
     )
   }
 
-  return (
+    return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {strategies.map((s) => (
-        <StrategyCard key={s.id} strategy={s} onClick={() => onOpenStrategy(s.id)} />
+        <StrategyCard 
+          key={s.id} 
+          strategy={s} 
+          onClick={() => onOpenStrategy(s.id)} 
+          onDelete={onDeleteStrategy}
+          isDeleting={deletingId === s.id}
+        />
       ))}
     </div>
   )

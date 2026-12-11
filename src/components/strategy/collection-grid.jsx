@@ -4,8 +4,13 @@ import * as React from "react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { CollectionCard } from "./collection-card"
 
-export function CollectionGrid({ collections, isLoading, onOpenCollection }) {
-  if (isLoading) {
+export function CollectionGrid({ 
+  collections, 
+  isLoading, 
+  onOpenCollection, 
+  onDeleteCollection, 
+  deletingId 
+}) {  if (isLoading) {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
@@ -25,13 +30,15 @@ export function CollectionGrid({ collections, isLoading, onOpenCollection }) {
     )
   }
 
-  return (
+    return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {collections.map((c) => (
         <CollectionCard
           key={c.id}
           collection={c}
           onClick={() => onOpenCollection(c.id)}
+          onDelete={onDeleteCollection}
+          isDeleting={deletingId === c.id}
         />
       ))}
     </div>

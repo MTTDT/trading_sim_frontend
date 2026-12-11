@@ -16,17 +16,17 @@ export function AddHoldingForm({ strategyId, collectionId }) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    const stockId = String(data.get("stock_id") ?? "").trim()
+    const stockSymbols = String(data.get("stock_symbols") ?? "").trim()
     const quantityRaw = String(data.get("quantity") ?? "").trim()
     const notesRaw = String(data.get("notes") ?? "").trim()
 
-    if (!stockId) {
-      setError("Stock ID is required.")
+    if (!stockSymbols) {
+      setError("Stock Symbols is required.")
       return
     }
 
     const payload = {
-      stock_id: stockId,
+      symbol: stockSymbols,
       quantity: quantityRaw ? Number(quantityRaw) : null,
       notes: notesRaw || null,
     }
@@ -46,8 +46,8 @@ export function AddHoldingForm({ strategyId, collectionId }) {
   return (
     <form onSubmit={handleSubmit} className="grid gap-3 rounded-lg border p-3">
       <div className="grid gap-3 sm:grid-cols-3">
-        <FormField id="holding-stock" label="Stock ID">
-          <Input id="holding-stock" name="stock_id" placeholder="uuid" />
+        <FormField id="holding-stock" label="Stock Symbols">
+          <Input id="holding-stock" name="stock_symbols" placeholder="AAPL" />
         </FormField>
         <FormField id="holding-qty" label="Quantity">
           <Input id="holding-qty" name="quantity" type="number" step="any" placeholder="10" />
